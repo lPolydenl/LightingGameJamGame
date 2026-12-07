@@ -7,19 +7,10 @@
             "id": "a502340a-5861-4b6e-890e-d56212e47fde",
             "actions": [
                 {
-                    "name": "HorizontalMovement",
+                    "name": "Movement",
                     "type": "Value",
                     "id": "cfd3a7c2-544d-465d-b2ee-1de2366da896",
-                    "expectedControlType": "Axis",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": true
-                },
-                {
-                    "name": "VerticalMovement",
-                    "type": "Value",
-                    "id": "1aaa525b-d39f-45b2-85d5-c935b040c9b5",
-                    "expectedControlType": "Axis",
+                    "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
@@ -27,68 +18,57 @@
             ],
             "bindings": [
                 {
-                    "name": "1D Axis",
+                    "name": "Horizontal",
                     "id": "6db5690a-2c0a-45d7-9b8b-c30343cc258f",
-                    "path": "1DAxis",
+                    "path": "2DVector",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "HorizontalMovement",
+                    "action": "Movement",
                     "isComposite": true,
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "negative",
+                    "name": "Left",
                     "id": "e5b625a8-d3d4-4c0e-b46e-4fff520a27a6",
                     "path": "<Keyboard>/a",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "HorizontalMovement",
+                    "action": "Movement",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "positive",
+                    "name": "Right",
                     "id": "71e70213-51b9-4325-b114-c82a4cb41c94",
                     "path": "<Keyboard>/d",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "HorizontalMovement",
+                    "action": "Movement",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "1D Axis",
-                    "id": "586d0263-439e-44b5-bde4-b8e5ab489f04",
-                    "path": "1DAxis",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "VerticalMovement",
-                    "isComposite": true,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "negative",
+                    "name": "Down",
                     "id": "cf254db5-3ceb-45b8-8db9-1c47b43bbcdc",
                     "path": "<Keyboard>/s",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "VerticalMovement",
+                    "action": "Movement",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "positive",
+                    "name": "Up",
                     "id": "24896a27-0fdc-4feb-9bc8-13d4343e46c4",
                     "path": "<Keyboard>/w",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "VerticalMovement",
+                    "action": "Movement",
                     "isComposite": false,
                     "isPartOfComposite": true
                 }
