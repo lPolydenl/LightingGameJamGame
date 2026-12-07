@@ -104,6 +104,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 475305b8251ea1641954a79c92ff6474, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeleportingEnemy
-  cycles: 50
-  range: 4
+  cycles: 5
+  range: 5
   bulletPrefab: {fileID: 6415808555770226081, guid: 38bf6fae3caca1840ba5eecb0883246a, type: 3}

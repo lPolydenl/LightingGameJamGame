@@ -22,6 +22,8 @@ public class TeleportingEnemy : MonoBehaviour
             yield return new WaitForSeconds(2f);
             Shoot();
         }
+        yield return new WaitForSeconds(2f);
+        Destroy(gameObject);
     }
     private void Teleport()
     {
