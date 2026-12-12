@@ -663,9 +663,9 @@ MonoBehaviour:
   m_VolumeLayerMask:
     serializedVersion: 2
     m_Bits: 1
-  m_VolumeTrigger: {fileID: 0}
+  m_VolumeTrigger: {fileID: 1120136262}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -721,7 +721,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 6
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -765,6 +765,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightManager
   mainCamera: {fileID: 519420031}
+  volume: {fileID: 1120136261}
+  damage: 0.002
+  player: {fileID: 1298039370}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1060,6 +1063,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 936160567}
   m_CullTransparentMesh: 1
+--- !u!1 &1120136260
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1120136262}
+  - component: {fileID: 1120136261}
+  m_Layer: 0
+  m_Name: Global Volume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1120136261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1120136260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: 8c5d9b3b43e85564396561778ee58fd5, type: 2}
+--- !u!4 &1120136262
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1120136260}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.0192918, y: -0.045754507, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1298039365
 GameObject:
   m_ObjectHideFlags: 0
@@ -1074,8 +1126,9 @@ GameObject:
   - component: {fileID: 1298039370}
   - component: {fileID: 1298039369}
   - component: {fileID: 1298039371}
+  - component: {fileID: 1298039372}
   m_Layer: 0
-  m_Name: Circle
+  m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1122,6 +1175,10 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: cfd3a7c2-544d-465d-b2ee-1de2366da896
     m_ActionName: 'New action map/HorizontalMovement[/Keyboard/a,/Keyboard/d]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: c4587702-3133-47ae-a6d8-8f780f5396ff
+    m_ActionName: 'New action map/Pause[/Keyboard/escape]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: New action map
@@ -1176,7 +1233,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: 1929685790754269422, guid: 2ebb85ba75c8a6d4ab358df8ff572c3d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1195,7 +1252,7 @@ Transform:
   m_GameObject: {fileID: 1298039365}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.09549, y: -0.1313, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1241,8 +1298,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   input: {fileID: 1298039366}
-  speed: 3
+  speed: 4
   rb: {fileID: 1298039369}
+  animator: {fileID: 1298039372}
+  stepSounds:
+  - {fileID: 3073479323144218244, guid: 0e95ad929d168b146af7a71eb95d388d, type: 3}
+  - {fileID: 3073479323144218244, guid: 160023f806cafad45b763d4c8b644f0f, type: 3}
+  startTimeBetweenSteps: 0.3
 --- !u!58 &1298039371
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1279,6 +1341,28 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!95 &1298039372
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1298039365}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e1bfc8de00272fe43b4c0ecffd72cfdf, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1487041511
 GameObject:
   m_ObjectHideFlags: 0
@@ -3784,9 +3868,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df3c6f61d51704345aae66e4d3854800, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  enemy: {fileID: 4273623281083492988, guid: f45af37b92b9cc34eaa7c7cd67c589e7, type: 3}
+  tentacleEnemy: {fileID: 4273623281083492988, guid: f45af37b92b9cc34eaa7c7cd67c589e7, type: 3}
+  ghostEnemy: {fileID: -6426469194914396331, guid: 44478bd9e952b5f42b65dbcb52da753a, type: 3}
   maxX: 10
   maxY: 5
+  timeToSpawn: 5
+  timeToGhostSpawn: 3
 --- !u!114 &1730849299
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3802,6 +3889,7 @@ MonoBehaviour:
   firefly: {fileID: 8813844038609007201, guid: 187add34e4bd29f45bb85de369f02264, type: 3}
   maxX: 10
   maxY: 5
+  timeBetweenSpawns: 7
 --- !u!1 &1801337930
 GameObject:
   m_ObjectHideFlags: 0
@@ -4346,3 +4434,4 @@ SceneRoots:
   - {fileID: 447586363}
   - {fileID: 29191292}
   - {fileID: 1690939266}
+  - {fileID: 1120136262}

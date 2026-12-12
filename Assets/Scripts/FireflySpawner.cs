@@ -7,7 +7,7 @@ public class FireflySpawner : MonoBehaviour
     [SerializeField] private GameObject firefly;
     [SerializeField] private float maxX;
     [SerializeField] private float maxY;
-
+    [SerializeField] private float timeBetweenSpawns;
 
 
     private void Start()
@@ -20,7 +20,7 @@ public class FireflySpawner : MonoBehaviour
         while (true)
         {
             Spawn();
-            yield return new WaitForSeconds(10f);
+            yield return new WaitForSeconds(timeBetweenSpawns);
         }
     }
     private void Spawn()
