@@ -110,6 +110,11 @@ MonoBehaviour:
   bulletPrefab: {fileID: 6415808555770226081, guid: 38bf6fae3caca1840ba5eecb0883246a, type: 3}
   animator: {fileID: 1041302619351715064}
   shootSFX: {fileID: 3073479323144218244, guid: 3bae1228014ea3d4ba27d6f218368a9d, type: 3}
+  maxX: 0
+  maxY: 0
+  walls:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!95 &1041302619351715064
 Animator:
   serializedVersion: 7

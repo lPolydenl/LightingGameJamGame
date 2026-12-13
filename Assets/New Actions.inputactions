@@ -29,7 +29,7 @@
                 {
                     "name": "Horizontal",
                     "id": "6db5690a-2c0a-45d7-9b8b-c30343cc258f",
-                    "path": "2DVector",
+                    "path": "2DVector(mode=1)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

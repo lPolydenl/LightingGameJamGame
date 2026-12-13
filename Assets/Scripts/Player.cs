@@ -9,8 +9,10 @@ public class Player : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private AudioSource[] stepSounds;
     [SerializeField] private float startTimeBetweenSteps;
+    [SerializeField] private LightManager lm;
     private float timeBetweenSteps;
     private bool isMoving = false;
+    private Vector2 direction;
 
     private void Start()
     {
@@ -32,8 +34,7 @@ public class Player : MonoBehaviour
 
     public void MoveHorizontal(InputAction.CallbackContext context)
     {
-        Vector2 direction = context.ReadValue<Vector2>();
-        rb.linearVelocity = direction * speed * (LightManager.lightValue + 1);
+        direction = context.ReadValue<Vector2>();
         if (direction != Vector2.zero)
         {
             animator.SetBool("isMoving", true);
@@ -52,5 +53,16 @@ public class Player : MonoBehaviour
         {
             transform.localScale = new Vector3 (-1f, 1f, 1f);
         }
+    }
+    public void FixedUpdate()
+    {
+        rb.linearVelocity = direction * speed * (LightManager.lightValue + 1);
+    }
+    public void Die()
+    {
+        animator.SetTrigger("die");
+        rb.linearVelocity = Vector2.zero;
+        StartCoroutine(lm.Lose());
+        this.enabled = false;
     }
 }

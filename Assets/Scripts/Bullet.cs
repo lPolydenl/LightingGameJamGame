@@ -27,5 +27,9 @@ public class Bullet : MonoBehaviour
             LightManager.lightValue -= 0.1f;
             Destroy(gameObject);
         }
+        if (collision.gameObject.CompareTag("Walls"))
+        {
+            Destroy(gameObject);
+        }
     }
 }
